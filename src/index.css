@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --color-background: #F4F9FC;
+  --color-surface: #FFFFFF;
+  --color-primary: #0F766E;
+  --color-text-primary: #111827;
+  --color-text-secondary: #6B7280;
+  --color-border: #E5E7EB;
+
+  --color-severity-mild: #3B82F6;
+  --color-severity-moderate: #F59E0B;
+  --color-severity-severe: #EF4444;
+
+  --color-severity-mild-bg: #EFF6FF;
+  --color-severity-moderate-bg: #FEF3C7;
+  --color-severity-severe-bg: #FEF2F2;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-text-primary font-sans antialiased;
+  }
+}
+
+@layer utilities {
+  .animate-fade-in {
+    animation: fade-in 0.4s ease-out forwards;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
