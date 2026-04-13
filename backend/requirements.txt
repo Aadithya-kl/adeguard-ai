@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+python-multipart
+spacy
+scispacy
+pdfplumber
+openai
+python-dotenv
+reportlab
+boto3

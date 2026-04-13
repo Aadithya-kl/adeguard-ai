@@ -1,16 +1,35 @@
-# React + Vite
+# ADEGuard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Production-oriented MVP for adverse drug event detection.
 
-Currently, two official plugins are available:
+## Frontend
+- React + Tailwind + Framer Motion
+- Toast notifications (`react-hot-toast`)
+- Dark mode
+- Animated loading states + skeletons
+- PDF upload progress
+- Recharts severity visualization
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Backend
+- FastAPI with stronger validation + centralized error handling
+- Structured logging
+- Reliable PDF text extraction with temporary file cleanup
+- GPT-powered clinical explanation with deterministic fallback
+- Stable report generation endpoint (`/download-report`) with optional S3 URL return
 
-## React Compiler
+## Environment
+Copy `backend/.env.example` to `backend/.env` and fill values.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Run
+### Backend
+```bash
+cd backend
+pip install -r requirements.txt
+uvicorn main:app --reload
+```
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### Frontend
+```bash
+npm install
+npm run dev
+```

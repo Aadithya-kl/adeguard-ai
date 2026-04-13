@@ -11,7 +11,10 @@
   },
   "dependencies": {
     "react": "^19.2.4",
-    "react-dom": "^19.2.4"
+    "react-dom": "^19.2.4",
+    "framer-motion": "^12.23.24",
+    "react-hot-toast": "^2.5.2",
+    "recharts": "^3.2.1"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.4",
