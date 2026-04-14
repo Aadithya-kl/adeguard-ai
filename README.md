@@ -1,35 +1,28 @@
-# ADEGuard
+# ADEGuard AI
 
-Production-oriented MVP for adverse drug event detection.
+AI-powered threat detection and analysis system designed to identify suspicious patterns using NLP and rule-based filtering.
 
-## Frontend
-- React + Tailwind + Framer Motion
-- Toast notifications (`react-hot-toast`)
-- Dark mode
-- Animated loading states + skeletons
-- PDF upload progress
-- Recharts severity visualization
+## Features
+- Text-based threat detection using regex and NLP techniques
+- Real-time analysis pipeline
+- Lightweight and fast backend
+- Modular architecture for scalability
 
-## Backend
-- FastAPI with stronger validation + centralized error handling
-- Structured logging
-- Reliable PDF text extraction with temporary file cleanup
-- GPT-powered clinical explanation with deterministic fallback
-- Stable report generation endpoint (`/download-report`) with optional S3 URL return
+## Tech Stack
+- Python
+- FastAPI
+- Regex-based NLP processing
+- JavaScript (Frontend)
 
-## Environment
-Copy `backend/.env.example` to `backend/.env` and fill values.
+## Project Structure
+backend/ - API and processing logic  
+ui/ - frontend interface  
+src/ - core modules  
 
-## Run
-### Backend
+## Setup
+
 ```bash
-cd backend
+git clone https://github.com/yourusername/adeguard-ai.git
+cd adeguard-ai
 pip install -r requirements.txt
-uvicorn main:app --reload
-```
-
-### Frontend
-```bash
-npm install
-npm run dev
-```
+uvicorn app:app --reload
