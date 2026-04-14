@@ -6,7 +6,6 @@ import tempfile
 from typing import Any
 
 import pdfplumber
-import spacy
 from dotenv import load_dotenv
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
@@ -45,8 +44,6 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
-
-nlp = spacy.load("en_core_sci_sm")
 
 ADE_KEYWORDS = [
     "pain",
@@ -262,20 +259,23 @@ def analyze(data: InputText):
     if not is_valid_medical_text(text):
         raise HTTPException(status_code=422, detail="Invalid or irrelevant medical input")
 
-    doc = nlp(text)
+    import re
+    words = text.split()
+    lower_words = [re.sub(r'[^\w\s]', '', w.lower()) for w in words]
     raw_symptoms = []
 
-    for ent in doc.ents:
-        if any(word in ent.text.lower() for word in ADE_KEYWORDS):
+    for i, w in enumerate(lower_words):
+        if any(kw in w for kw in ADE_KEYWORDS):
             severity = "unknown"
             for word in SEVERITY_WORDS:
-                if word in ent.text.lower():
+                if word in w:
                     severity = word
             if severity == "unknown":
-                for i in range(max(0, ent.start - 2), ent.start):
-                    if doc[i].text.lower() in SEVERITY_WORDS:
-                        severity = doc[i].text.lower()
-            raw_symptoms.append({"name": ent.text.lower().strip(), "severity": severity})
+                for j in range(max(0, i - 2), i):
+                    if lower_words[j] in SEVERITY_WORDS:
+                        severity = lower_words[j]
+                        break
+            raw_symptoms.append({"name": w.strip(), "severity": severity})
 
     seen = set()
     symptoms = []
@@ -286,13 +286,11 @@ def analyze(data: InputText):
             symptoms.append({"name": base, "severity": symptom["severity"]})
 
     drug = "Not detected"
-    for ent in doc.ents:
-        txt = ent.text.lower()
-        if "pfizer" in txt:
-            drug = "Pfizer vaccine"
-            break
-        if "vaccine" in txt:
-            drug = ent.text
+    txt_lower = text.lower()
+    if "pfizer" in txt_lower:
+        drug = "Pfizer vaccine"
+    elif "vaccine" in txt_lower:
+        drug = "Vaccine"
 
     clusters: dict[str, list[str]] = {}
     for symptom in symptoms:
